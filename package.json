@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",
+    "@base-ui/react": "^1.6.0",
     "@fontsource-variable/geist": "^5.2.9",
     "@iconify-json/logos": "^1.2.11",
     "@iconify-json/tabler": "^1.2.35",
@@ -28,7 +29,6 @@
     "clsx": "^2.1.1",
     "glightbox": "^3.3.1",
     "lucide-react": "^1.21.0",
-    "radix-ui": "^1.6.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "shadcn": "^4.11.0",

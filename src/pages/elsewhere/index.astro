@@ -165,15 +165,27 @@ const filters = [
         {
           gamesWithCovers.map(({ data, rawg, Content }) => {
             const meta = statusMeta[data.status];
-            const CardTag = data.blogSlug ? "a" : "div";
-            const cardProps = data.blogSlug
-              ? { href: `/blog/${data.blogSlug}` }
-              : {};
             return (
-              <CardTag
-                {...cardProps}
-                class={`game-card border-[3px] ${meta.border} rounded-card shadow-pop flex flex-col overflow-hidden bg-white transition-transform hover:-translate-y-1 ${data.blogSlug ? "cursor-pointer" : ""}`}
+              <div
+                class={`game-card border-[3px] ${meta.border} rounded-card shadow-pop flex flex-col overflow-hidden bg-white`}
                 data-status={data.status}
+                data-title={data.title}
+                data-cover={rawg?.backgroundImage ?? ""}
+                data-rating={data.rating ?? ""}
+                data-status-label={meta.label}
+                data-started={
+                  data.startedDate?.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                  }) ?? ""
+                }
+                data-finished={
+                  data.finishedDate?.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                  }) ?? ""
+                }
+                data-blog={data.blogSlug ?? ""}
               >
                 <div class="border-ink relative flex h-44 w-full items-center justify-center overflow-hidden border-b-[3px] bg-[#f1ebff]">
                   {rawg?.backgroundImage ? (
@@ -202,9 +214,15 @@ const filters = [
                 </div>
                 <div class="flex flex-1 flex-col p-5">
                   <h3 class="mb-2 text-[1.1rem]">{data.title}</h3>
-                  <div class="mb-3 text-[0.9rem] text-[#5c5470] [&_p]:mb-2">
+
+                  <div class="mb-1 line-clamp-3 text-[0.9rem] text-[#5c5470] [&_p]:mb-2">
                     <Content />
                   </div>
+
+                  <button class="read-more-btn text-purple hover:text-coral mb-3 self-start text-[0.8rem] font-bold transition-colors">
+                    Read more →
+                  </button>
+
                   <div class="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-[#e4e1d8] pt-3">
                     <div class="flex items-center gap-1.5 text-[0.78rem] text-[#8a8298]">
                       <Icon name="tabler:calendar" class="h-3.5 w-3.5" />
@@ -228,11 +246,15 @@ const filters = [
                       )}
                     </div>
                     {data.blogSlug ? (
-                      <span class="text-purple flex shrink-0 items-center gap-1 text-[0.75rem] font-bold">
+                      <a
+                        href={`/blog/${data.blogSlug}`}
+                        class="text-purple hover:text-coral flex shrink-0 items-center gap-1 text-[0.75rem] font-bold transition-colors"
+                        onclick="event.stopPropagation()"
+                      >
                         <Icon name="tabler:article" class="h-3.5 w-3.5" />
                         Full review
                         <Icon name="tabler:arrow-right" class="h-3.5 w-3.5" />
-                      </span>
+                      </a>
                     ) : (
                       <span class="shrink-0 text-[0.72rem] text-[#c4c0b4] italic">
                         No write-up yet
@@ -240,7 +262,11 @@ const filters = [
                     )}
                   </div>
                 </div>
-              </CardTag>
+
+                <div class="game-full-review hidden">
+                  <Content />
+                </div>
+              </div>
             );
           })
         }
@@ -248,29 +274,171 @@ const filters = [
     </div>
   </section>
 
+  <!-- Modal -->
+  <div id="game-modal" class="fixed inset-0 z-[100] hidden">
+    <div
+      id="game-modal-backdrop"
+      class="bg-ink/60 absolute inset-0 backdrop-blur-sm"
+    >
+    </div>
+    <div
+      id="game-modal-panel"
+      class="border-ink shadow-pop bg-bg absolute right-0 bottom-0 left-0 flex max-h-[85vh] translate-y-full flex-col overflow-hidden rounded-t-[28px] border-[3px] transition-all duration-300 md:top-1/2 md:bottom-auto md:left-1/2 md:max-h-[80vh] md:w-[640px] md:-translate-x-1/2 md:-translate-y-1/2 md:scale-95 md:rounded-[20px]"
+    >
+      <div
+        id="game-modal-cover"
+        class="border-ink flex h-48 w-full shrink-0 items-center justify-center overflow-hidden border-b-[3px] bg-[#f1ebff]"
+      >
+        <span class="text-5xl">🎮</span>
+      </div>
+      <div class="flex-1 overflow-y-auto p-6">
+        <div class="mb-1 flex items-start justify-between gap-4">
+          <h2 id="game-modal-title" class="text-[1.5rem]"></h2>
+          <button
+            id="game-modal-close"
+            class="border-ink hover:bg-coral flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[2px] transition-colors hover:text-white"
+          >
+            <Icon name="tabler:x" class="h-4 w-4" />
+          </button>
+        </div>
+        <div
+          id="game-modal-meta"
+          class="mb-4 flex flex-wrap items-center gap-2 text-[0.82rem] text-[#8a8298]"
+        >
+        </div>
+        <div
+          id="game-modal-review"
+          class="prose prose-sm prose-p:leading-relaxed prose-p:text-[#2c2440] max-w-none"
+        >
+        </div>
+        <div
+          id="game-modal-blog"
+          class="mt-5 hidden border-t border-dashed border-[#e4e1d8] pt-4"
+        >
+          <a
+            id="game-modal-blog-link"
+            href="#"
+            class="text-purple hover:text-coral inline-flex items-center gap-2 text-[0.9rem] font-bold transition-colors"
+          >
+            <Icon name="tabler:article" class="h-4 w-4" />
+            Read the full blog write-up
+            <Icon name="tabler:arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <Footer />
 </Layout>
 
 <script>
+  // filter pills
   const buttons = document.querySelectorAll(".game-filter-btn");
-  const cards = document.querySelectorAll(".game-card");
+  const cards = document.querySelectorAll<HTMLElement>(".game-card");
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
-
       buttons.forEach((b) => {
         b.classList.remove("bg-ink", "text-white");
         b.classList.add("bg-white", "text-ink");
       });
       btn.classList.add("bg-ink", "text-white");
       btn.classList.remove("bg-white", "text-ink");
-
       cards.forEach((card) => {
         const status = card.getAttribute("data-status");
         const show = filter === "all" || status === filter;
         card.classList.toggle("hidden", !show);
       });
     });
+  });
+
+  // modal
+  const modal = document.getElementById("game-modal");
+  const modalPanel = document.getElementById("game-modal-panel");
+  const modalBackdrop = document.getElementById("game-modal-backdrop");
+  const modalCover = document.getElementById("game-modal-cover");
+  const modalTitle = document.getElementById("game-modal-title");
+  const modalMeta = document.getElementById("game-modal-meta");
+  const modalReview = document.getElementById("game-modal-review");
+  const modalBlogSection = document.getElementById("game-modal-blog");
+  const modalBlogLink = document.getElementById(
+    "game-modal-blog-link",
+  ) as HTMLAnchorElement | null;
+  const modalClose = document.getElementById("game-modal-close");
+
+  function openModal(card: HTMLElement) {
+    const title = card.getAttribute("data-title") ?? "";
+    const cover = card.getAttribute("data-cover") ?? "";
+    const rating = card.getAttribute("data-rating") ?? "";
+    const statusLabel = card.getAttribute("data-status-label") ?? "";
+    const started = card.getAttribute("data-started") ?? "";
+    const finished = card.getAttribute("data-finished") ?? "";
+    const blogSlug = card.getAttribute("data-blog") ?? "";
+    const reviewHTML = card.querySelector(".game-full-review")?.innerHTML ?? "";
+
+    if (modalTitle) modalTitle.textContent = title;
+
+    if (modalCover) {
+      modalCover.innerHTML = cover
+        ? `<img src="${cover}" alt="${title}" class="h-full w-full object-cover" />`
+        : `<span class="text-5xl">🎮</span>`;
+    }
+
+    if (modalMeta) {
+      const parts = [
+        statusLabel,
+        rating ? `⭐ ${rating}/10` : "",
+        started && finished
+          ? `${started} → ${finished}`
+          : started
+            ? `Started ${started}`
+            : "",
+      ].filter(Boolean);
+      modalMeta.innerHTML = parts
+        .map((p) => `<span>${p}</span>`)
+        .join('<span class="text-[#e4e1d8]">·</span>');
+    }
+
+    if (modalReview) modalReview.innerHTML = reviewHTML;
+
+    if (modalBlogSection && modalBlogLink) {
+      if (blogSlug) {
+        modalBlogLink.href = `/blog/${blogSlug}`;
+        modalBlogSection.classList.remove("hidden");
+      } else {
+        modalBlogSection.classList.add("hidden");
+      }
+    }
+
+    modal?.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      modalPanel?.classList.remove("translate-y-full", "md:scale-95");
+      modalPanel?.classList.add("translate-y-0", "md:scale-100");
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modalPanel?.classList.add("translate-y-full", "md:scale-95");
+    modalPanel?.classList.remove("translate-y-0", "md:scale-100");
+    setTimeout(() => {
+      modal?.classList.add("hidden");
+      document.body.style.overflow = "";
+    }, 300);
+  }
+
+  document.querySelectorAll<HTMLElement>(".read-more-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest<HTMLElement>(".game-card");
+      if (card) openModal(card);
+    });
+  });
+
+  modalClose?.addEventListener("click", closeModal);
+  modalBackdrop?.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
   });
 </script>

@@ -27,7 +27,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort();
       </p>
 
       <div class="flex flex-wrap items-start gap-3">
-        <div class="relative max-w-[400px] min-w-[220px] flex-1">
+        <div class="relative max-w-100 min-w-55 flex-1">
           <Icon
             name="tabler:search"
             class="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#8a8298]"
@@ -48,7 +48,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort();
           allTags.map((tag) => (
             <button
               data-tag={tag}
-              class="tag-btn border-ink text-ink rounded-full border-[2px] bg-white px-3.5 py-1.5 text-[0.82rem] font-bold transition-colors"
+              class="tag-btn border-ink text-ink rounded-full border-2 bg-white px-3.5 py-1.5 text-[0.82rem] font-bold transition-colors"
             >
               {tag}
             </button>
@@ -56,7 +56,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort();
         }
         <button
           id="random-tags-btn"
-          class="hover:border-purple hover:text-purple flex items-center gap-1.5 rounded-full border-[2px] border-dashed border-[#8a8298] px-3.5 py-1.5 text-[0.82rem] font-semibold text-[#8a8298] transition-colors"
+          class="hover:border-purple hover:text-purple flex items-center gap-1.5 rounded-full border-2 border-dashed border-[#8a8298] px-3.5 py-1.5 text-[0.82rem] font-semibold text-[#8a8298] transition-colors"
         >
           <Icon name="tabler:dice-3" class="h-3.5 w-3.5" />
           Surprise me
@@ -116,7 +116,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort();
                   {post.data.heroImage && (
                     <a
                       href={post.data.heroImage}
-                      class="glightbox border-ink block h-[75px] w-[100px] shrink-0 overflow-hidden rounded-xl border-[3px] md:h-[120px] md:w-[180px]"
+                      class="glightbox border-ink block h-18.75 w-25 shrink-0 overflow-hidden rounded-xl border-[3px] md:h-30 md:w-45"
                       data-gallery="blog-covers"
                       data-title={post.data.title}
                     >
