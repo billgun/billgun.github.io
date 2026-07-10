@@ -1,5 +1,6 @@
 ---
-
+import { Image } from "astro:assets";
+import profile from "@/assets/profile.jpg";
 ---
 
 <section id="about">
@@ -7,12 +8,17 @@
     class="container grid grid-cols-1 items-start gap-15 md:grid-cols-[280px_1fr]"
   >
     <div
-      class="rounded-card border-ink bg-pink shadow-pop aspect-square w-full max-w-[220px] overflow-hidden border-[3px] md:max-w-none"
+      class="rounded-card border-ink bg-pink shadow-pop aspect-square w-full max-w-55 overflow-hidden border-[3px] md:max-w-none"
     >
-      <img
-        src="/img/profile.jpg"
+      <Image
+        src={profile}
         alt="Billy Gunawan"
-        class="h-full w-full object-cover object-left"
+        width={400}
+        height={280}
+        densities={[1, 2]}
+        format="webp"
+        quality={80}
+        class="h-full w-full object-cover! object-left!"
       />
     </div>
     <div>
@@ -20,7 +26,7 @@
       <h2 class="section-title">
         Results-driven, AI-assisted, detail-oriented
       </h2>
-      <p class="mb-4 max-w-[560px] text-[#5c5470]">
+      <p class="mb-4 max-w-140 text-[#5c5470]">
         I'm a software engineer with 6 years of experience designing and
         shipping full-stack products — from real-time stock trading platforms to
         internal CMS tools and monorepo migrations. I lean heavily on
@@ -28,7 +34,7 @@
         enjoy untangling gnarly technical problems as much as I enjoy shipping
         clean, maintainable code.
       </p>
-      <p class="mb-4 max-w-[560px] text-[#5c5470]">
+      <p class="mb-4 max-w-140 text-[#5c5470]">
         I've worked across the stack — real-time WebSocket systems, REST APIs,
         monorepo architecture, and everything from pixel-perfect front-ends to
         database design — and I care just as much about developer experience as

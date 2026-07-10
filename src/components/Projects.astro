@@ -8,9 +8,9 @@ const projects = [
     role: "Fullstack Software Engineer",
     accent: "border-l-coral",
     challenge:
-      "Internal CMS, landing pages, and the trading platform needed faster load times and a consistent experience across devices for 1,000+ active users — while adding real-time price data into the product.",
+      "Internal CMS, landing pages, and the trading platform needed faster load times and a consistent experience across devices for 1,000+ active users while adding real-time price data into the product.",
     built:
-      "Real-time trading features with WebSocket, Next.js, and Express.js, integrating live data from Alpaca, TradingView, and Polygon.io. Redesigned 2 landing pages — the stock trading app and the company site — and set up AWS S3 workflows for asset storage.",
+      "Real-time trading features with WebSocket, Next.js, and Express.js, integrating live data from Alpaca, TradingView, and Polygon.io. Redesigned 2 landing pages the stock trading app and the company site and set up AWS S3 workflows for asset storage.",
     impact:
       "Faster, more consistent UI across the platform and less UI maintenance overhead going forward.",
     stats: [
@@ -64,7 +64,7 @@ const projects = [
     challenge:
       "Clients across different industries needed scalable web and mobile apps on tight deadlines, and the engineering team needed a clear technical point of contact to keep delivery on track.",
     built:
-      "Led a team of 3 engineers across 4 client engagements end-to-end — technical strategy with stakeholders plus hands-on development on the Outsystems platform.",
+      "Led a team of 3 engineers across 4 client engagements end-to-end technical strategy with stakeholders plus hands-on development on the Outsystems platform.",
     impact:
       "All 4 projects delivered on time, with 2 of the 4 clients returning for repeat work.",
     stats: [
@@ -87,6 +87,30 @@ const projects = [
       "Financial services application",
     ],
   },
+  {
+    company: "Personal Project",
+    title: "Portfolio site with AI chatbot & git-based CMS",
+    role: "Creator",
+    accent: "border-l-pink",
+    challenge:
+      "Wanted a fast, easily-editable personal site without the overhead of a traditional headless CMS backend, and with a way for visitors to get quick answers about my background without digging through every section.",
+    built:
+      "Static site with Astro, using Decap CMS for git-based content editing (no database, changes commit straight to the repo) and a Cloudflare Workers AI-powered chatbot that answers visitor questions about my background and experience.",
+    impact:
+      "A fast, low-maintenance site that's easy to keep updated and gives visitors a quicker way to get answers than reading every section.",
+    stats: [
+      { value: "90+", label: "Lighthouse performance score" },
+      { value: "5", label: "pages built" },
+      { value: "9.07s", label: "build time" },
+    ],
+    stack: [
+      "Astro",
+      "Decap CMS",
+      "Cloudflare Workers AI",
+      "Tailwind CSS",
+      "TypeScript",
+    ],
+  },
 ];
 ---
 
@@ -95,8 +119,8 @@ const projects = [
     <p class="eyebrow">Selected work</p>
     <h2 class="section-title">Case studies</h2>
     <p class="section-sub">
-      Most of my work has been on internal, proprietary platforms — so instead
-      of live demos, here's the problem, what I built, and the impact for each.
+      Most of my work has been on internal, proprietary platforms so instead of
+      live demos, here's the problem, what I built, and the impact for each.
     </p>
     <div class="grid grid-cols-1 gap-5">
       {
@@ -185,7 +209,7 @@ const projects = [
     <p class="mt-2 flex items-center gap-2 text-[0.85rem] text-[#8a8298]">
       <Icon name="tabler:lock" class="h-4 w-4" />
       Screenshots and code aren't shown since these are internal/client platforms
-      — happy to go deeper on any of these in an interview.
+      happy to go deeper on any of these in an interview.
     </p>
   </div>
 </section>
