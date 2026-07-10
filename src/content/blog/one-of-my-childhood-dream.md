@@ -2,6 +2,7 @@
 title: One of my childhood dream
 description: Picking up a new course while waiting for JLPT N3
 pubDate: 2026-07-10T11:22:00.000+07:00
+heroImage: /uploads/gdquest.png
 draft: false
 ---
 I feel like a lot of Software Engineers are coming from a kid who loves games but due to  some circumstances cant get into game development. Needless to say I am one of them, so since I just finished JLPT N3 Exam and there are no more classes (at least for now), I decided to try to make my childhood dream to become reality.
