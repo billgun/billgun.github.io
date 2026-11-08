@@ -59,7 +59,7 @@ export default function GameModal() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="bg-bg border-ink shadow-pop flex max-h-[85vh] w-full flex-col gap-0 overflow-hidden rounded-[20px] border-[3px] p-0 sm:max-w-[640px]">
+      <DialogContent className="bg-bg border-ink shadow-pop rounded-card flex max-h-[85vh] w-full flex-col gap-0 overflow-hidden border-[3px] p-0 sm:max-w-[640px]">
         <div className="border-ink flex h-48 w-full shrink-0 items-center justify-center overflow-hidden border-b-[3px] bg-[#f1ebff]">
           {data.cover ? (
             <img
