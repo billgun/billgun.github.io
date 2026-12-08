@@ -43,7 +43,12 @@
     "wrangler": "^4.158.0"
   },
   "allowScripts": {
-    "workerd@1.20261104.1": true,
+    "workerd@1.20261207.1": true,
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    }
   }
 }
